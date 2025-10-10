@@ -1,93 +1,261 @@
-# Tinder Bet
+# SwipeBet: Инновационный интерфейс для беттинг-платформы
 
+## Краткое описание фичи
 
+Разработка нового интерфейса взаимодействия с беттинг-платформой на основе механики свайпов, успешно зарекомендовавшей себя в социальных приложениях (Tinder, Instagram Reels). Интерфейс ориентирован на привлечение новичков и упрощение процесса ставок через интуитивно понятные жесты.
 
-## Getting started
+## Бизнес-цели
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Основные цели
+- **Снижение порога входа** для новых пользователей, не знакомых с традиционным беттингом
+- **Увеличение конверсии** из просмотра в ставку за счёт упрощения процесса
+- **Повышение вовлечённости** через геймифицированный интерфейс
+- **Рост среднего времени сессии** благодаря бесшовному переключению между событиями
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Метрики успеха
+- Конверсия новых пользователей в первую ставку: +35%
+- Среднее время сессии: +25%
+- Количество ставок на пользователя в день: +40%
+- Retention Day 7 для новых пользователей: +20%
 
-## Add your files
+## Целевая аудитория
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+### Первичный сегмент
+- **Возраст**: 18-35 лет
+- **Опыт в беттинге**: минимальный или отсутствует
+- **Поведенческие паттерны**: активные пользователи социальных сетей, привыкшие к свайп-механикам
+- **Мотивация**: развлечение, быстрые эмоции, простота использования
 
-```
-cd existing_repo
-git remote add origin https://xdevteam.com/aleksei.savitski/tinder-bet.git
-git branch -M main
-git push -uf origin main
-```
+### Вторичный сегмент
+- **Опытные беттеры**, ищущие быстрый способ ставок на live-события
+- **Мобильные пользователи**, предпочитающие ставки "на ходу"
 
-## Integrate with your tools
+## Функциональные требования
 
-- [ ] [Set up project integrations](https://xdevteam.com/aleksei.savitski/tinder-bet/-/settings/integrations)
+### MVP (Минимально жизнеспособный продукт)
 
-## Collaborate with your team
+#### 1. Режим SwipeBet
+- **Точка входа**: отдельная кнопка/режим в основном меню приложения
+- **Активация**: пользователь явно выбирает режим SwipeBet
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+#### 2. Отображение событий
+- **Формат**: полноэкранные карточки с live-трансляциями
+- **Элементы карточки**:
+  - Фоновое видео трансляции (или статичное изображение при отсутствии)
+  - Название команд/участников
+  - Текущий счёт (для live-событий)
+  - Коэффициенты на основные исходы
+  - Таймер до конца события/тайма
+  - Индикатор типа спорта
 
-## Test and Deploy
+#### 3. Механика свайпов
+- **Свайп влево**: ставка на победу первой команды (П1)
+- **Свайп вправо**: ставка на победу второй команды (П2)
+- **Удержание и свайп вверх**: ставка на ничью (X)
+- **Свайп вниз**: пропуск события, переход к следующему
 
-Use the built-in continuous integration in GitLab.
+#### 4. Процесс ставки
+- **Предустановленные суммы**: 100₽, 500₽, 1000₽, настраиваемая
+- **Быстрое подтверждение**: модальное окно с подтверждением ставки
+- **Визуальная обратная связь**: анимация принятия ставки
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+#### 5. Настройки предпочтений
+- **Выбор видов спорта**: футбол, теннис, баскетбол, киберспорт, волейбол
+- **Фильтр по лигам**: топовые лиги, все лиги
+- **Настройка сумм ставок**: установка дефолтной суммы
 
-***
+### Расширенный функционал (Phase 2)
 
-# Editing this README
+#### 1. Кнопка "More" (Больше ставок)
+- **Активация**: долгое нажатие на карточку или отдельная кнопка
+- **Функционал**: генерация дополнительных бинарных ставок
+  - Тотал больше/меньше
+  - Обе забьют да/нет
+  - Следующий гол
+  - Форы
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+#### 2. AI-рекомендации
+- **Анализ поведения**: отслеживание паттернов ставок пользователя
+- **Персонализация рисков**:
+  - Консервативный профиль (коэффициенты 1.2-1.8)
+  - Умеренный профиль (коэффициенты 1.8-3.0)
+  - Рискованный профиль (коэффициенты 3.0+)
+- **Трендовые ставки**: выявление резких изменений коэффициентов
 
-## Suggestions for a good README
+#### 3. Социальные элементы
+- **Статистика свайпов**: показ процента пользователей, сделавших ту же ставку
+- **Лидерборды**: рейтинги успешных свайперов
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Технические требования
 
-## Name
-Choose a self-explaining name for your project.
+### Платформа
+- **Тип приложения**: Progressive Web Application (PWA)
+- **Основной стек**: JavaScript (интеграция с существующей платформой)
+- **Responsive Design**: приоритет на мобильные устройства (Mobile-First)
+- **Поддержка браузеров**: 
+  - Chrome 90+, Safari 14+, Firefox 88+, Edge 90+
+  - Мобильные браузеры: Chrome Android, Safari iOS
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Адаптивность
+- **Breakpoints**:
+  - Мобильные: 320px - 768px (основной приоритет)
+  - Планшеты: 768px - 1024px
+  - Десктоп: 1024px+ (альтернативный вид или редирект на классический интерфейс)
+- **Ориентация**: поддержка портретной и ландшафтной ориентации
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Производительность
+- **Загрузка карточек**: < 2 секунд
+- **Отклик на свайп**: < 100мс (использование CSS-анимаций и will-change)
+- **Видеопоток**: адаптивное качество через HLS/DASH
+- **Lighthouse метрики**: Performance Score > 90
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Интеграции
+- **Streaming API**: интеграция с провайдерами live-трансляций
+- **Betting Engine**: связь с основной системой принятия ставок через существующее API
+- **Analytics**: отслеживание всех действий пользователя
+- **Web Push API**: уведомления о результатах ставок (с fallback на in-app уведомления)
+- **Существующая JS-платформа**: полная интеграция с текущей кодовой базой
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## User Journey
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Первое использование
+1. Пользователь видит промо-баннер SwipeBet на главном экране
+2. Нажимает "Попробовать"
+3. Проходит онбординг (3 экрана с объяснением жестов)
+4. Выбирает интересующие виды спорта
+5. Устанавливает комфортную сумму ставки
+6. Начинает свайпать события
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Повторное использование
+1. Открывает приложение
+2. Видит badge с количеством live-событий в SwipeBet
+3. Заходит в режим
+4. Получает персонализированную ленту событий
+5. Делает ставки свайпами
+6. Получает push с результатами
+
+## Риски и ограничения
+
+### Регуляторные риски
+- **Соответствие законодательству** о рекламе азартных игр
+- **Возрастные ограничения**: обязательная верификация 18+
+- **Ответственная игра**: лимиты, самоисключение
+
+### Технические риски
+- **Нагрузка на серверы** при массовом использовании live-видео
+- **Задержки трансляций** могут влиять на честность ставок
+
+### UX риски
+- **Случайные свайпы**: необходима функция отмены в течение 3 секунд
+- **Усталость от свайпов**: ограничение количества карточек в сессии
+
+## Декомпозиция задач для разработки
+
+### Backend
+1. API для получения персонализированной ленты событий
+2. Сервис обработки свайп-ставок
+3. Интеграция с видео-стриминг сервисами
+4. ML-модель для рекомендаций
+5. Сервис расчёта динамики коэффициентов
+
+### Frontend
+1. **Библиотека свайпов**: 
+   - Hammer.js или Swiper.js для обработки жестов
+   - Альтернатива: нативные Touch Events API
+2. **Компоненты**:
+   - SwipeableCard с поддержкой HTML5 video
+   - Responsive модальные окна (bottom sheet для мобильных)
+   - Адаптивная навигация
+3. **Анимации**:
+   - CSS Transitions/Animations для плавности
+   - RequestAnimationFrame для сложных анимаций
+   - Web Animations API для контроля состояний
+4. **State Management**:
+   - Интеграция с существующим решением платформы
+   - LocalStorage/SessionStorage для кеширования предпочтений
+5. **Оптимизация**:
+   - Lazy loading для видео-контента
+   - Виртуализация списка карточек
+   - Service Worker для офлайн-функциональности
+
+### Analytics
+1. Настройка событий для всех типов свайпов
+2. Воронки конверсии
+3. Когортный анализ
+4. A/B тестирование различных вариантов UI
+
+### QA
+1. **Кроссбраузерное тестирование**:
+   - BrowserStack/Sauce Labs для тестирования на реальных устройствах
+   - Проверка жестов в мобильных браузерах
+2. **Responsive тестирование**:
+   - Все breakpoints и ориентации экрана
+   - Тестирование при изменении размера viewport
+3. **Performance тестирование**:
+   - Проверка работы на слабых устройствах
+   - Тестирование при медленном интернете (3G)
+4. **Проверка интеграции**:
+   - Корректность работы с существующей платформой
+   - Сохранение сессии при переключении режимов
+5. **Touch-события**:
+   - Предотвращение двойного срабатывания
+   - Корректная работа с браузерными жестами (pull-to-refresh)
+
+## Критерии приёмки
+
+### Обязательные
+- Все базовые жесты работают корректно в мобильных браузерах (iOS Safari, Chrome Android)
+- Время от свайпа до регистрации ставки < 3 секунд
+- Отсутствие критических багов
+- Соответствие дизайн-макетам на всех breakpoints
+- Корректная работа при переключении между классическим и SwipeBet интерфейсами
+
+### Желательные
+- PWA функциональность (установка на домашний экран)
+- Офлайн-режим через Service Worker
+- Web Share API для шаринга успешных ставок
+- Vibration API для тактильной обратной связи
+- Payment Request API для быстрого пополнения
 
 ## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Sprint 1-2 (2 недели)
+- Дизайн и прототипирование
+- Настройка окружения
+- Базовая архитектура
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Sprint 3-6 (1 месяц)
+- Разработка MVP
+- Интеграция с беттинг-движком
+- Базовая персонализация
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Sprint 7-8 (2 недели)
+- Тестирование
+- Исправление багов
+- Подготовка к soft launch
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Sprint 9-10 (2 недели)
+- Soft launch (5% пользователей)
+- Сбор метрик
+- Итерации по фидбеку
 
-## License
-For open source projects, say how it is licensed.
+### Sprint 11-12 (2 недели)
+- Полный релиз
+- Маркетинговая кампания
+- Мониторинг и оптимизация
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Успех-метрики после запуска
+
+### Неделя 1
+- DAU в SwipeBet режиме: 10% от общего DAU
+- Конверсия в первую ставку: 25%
+
+### Месяц 1
+- DAU в SwipeBet: 25% от общего DAU
+- Средний чек через SwipeBet: 80% от обычного
+- Возвратность D7: 40%
+
+### Квартал 1
+- Доля оборота через SwipeBet: 15%
+- NPS функции: >50
+- Снижение оттока новых пользователей: 20%
