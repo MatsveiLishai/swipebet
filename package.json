@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://ivan.kardash.github.io/tinder-bet",
+  "homepage": "https://ivan.kardash.github.io/tinder-bet/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
